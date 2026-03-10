@@ -1,0 +1,72 @@
+alfabeto = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ"
+
+
+
+# función que cifra una sola letra hecho con la constante "alfabeto" 
+# en vez de la funcion ord() y chr() porque no sabia hacerlo de esa forma.
+def cifrar_letra(letra, desplazamiento):
+
+
+    posicion = alfabeto.index(letra)
+
+
+    nueva_posicion = (posicion + desplazamiento) % 27
+
+
+    letra_cifrada = alfabeto[nueva_posicion]
+
+    return letra_cifrada
+
+
+
+# función de cifrado de un mensaje completo
+def cifrar_mensaje(mensaje, desplazamiento):
+
+    mensaje = mensaje.upper()
+    resultado = ""
+
+    for caracter in mensaje:
+
+        if caracter in alfabeto:
+            resultado = resultado + cifrar_letra(caracter, desplazamiento)
+        else:
+            resultado = resultado + caracter
+
+    return resultado
+
+
+
+# función para descifrar el mensaje anterior
+def descifrar_mensaje(mensaje, desplazamiento):
+
+    resultado = ""
+
+    for caracter in mensaje:
+
+        if caracter in alfabeto:
+            posicion = alfabeto.index(caracter)
+            nueva_posicion = (posicion - desplazamiento) % 27
+            resultado = resultado + alfabeto[nueva_posicion]
+        else:
+            resultado = resultado + caracter
+
+    return resultado
+
+
+
+# pedimos los datos para cifrar
+mensaje = input("escribe un mensaje para cifrar: ")
+
+desplazamiento = int(input("escribe el desplazamiento (1-26): "))
+
+while desplazamiento < 1 or desplazamiento > 26:
+    print("el desplazamiento debe estar entre 1 y 26")
+    desplazamiento = int(input("escribe el desplazamiento (1-26): "))
+
+mensaje_cifrado = cifrar_mensaje(mensaje, desplazamiento)
+
+print("mensaje cifrado:", mensaje_cifrado)
+
+mensaje_descifrado = descifrar_mensaje(mensaje_cifrado, desplazamiento)
+
+print("mensaje descifrado:", mensaje_descifrado)
